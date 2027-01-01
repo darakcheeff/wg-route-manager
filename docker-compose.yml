@@ -1,0 +1,14 @@
+services:
+  wg-route-manager:
+    build: .
+    container_name: wg-route-manager
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    env_file:
+      - .env
+    volumes:
+      - ./data:/data
+      - /var/run/wireguard:/var/run/wireguard
+    mem_limit: 64m
